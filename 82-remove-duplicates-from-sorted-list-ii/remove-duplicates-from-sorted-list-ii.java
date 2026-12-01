@@ -10,26 +10,24 @@
  */
 class Solution {
     public ListNode deleteDuplicates(ListNode head) {
-        
-        ListNode dummy = new ListNode(0, head);
-        ListNode prev = dummy; 
-        ListNode curr = head;  // traverse list 
+        ListNode dummy = new ListNode(-1);
+        ListNode t = dummy;
+        ListNode i = head; // traverse the linkedlist 
 
-        while (curr != null) {
-            // Check for dupliacte value 
-            if (curr.next != null && curr.val == curr.next.val) {
-               
-                while (curr.next != null && curr.val == curr.next.val) {
-                    curr = curr.next;
-                }
-                prev.next = curr.next;
-            } else {
-                // when no duplicate 
-                prev = prev.next;
+        while(i!=null){
+            if(i.next == null || i.val != i.next.val){
+                t.next = i;
+                t = i;
+                i = i.next;
+            }else{ // i.val == i.next.val
+                ListNode j = i.next;
+                while(j != null && j.val==i.val){
+                     j = j.next;
+                }               
+                i=j;  
             }
-            curr = curr.next;
         }
-
-        return dummy.next; 
+        t.next = i;
+        return dummy.next;
     }
 }
