@@ -10,11 +10,11 @@
  */
 class Solution {
     public ListNode partition(ListNode head, int x) {
-        // 2 dummy nodes banayein
+        // crete two dummy node 
         ListNode d1 = new ListNode(-1);
         ListNode d2 = new ListNode(-1);
         
-        // Tail pointers jo aage badhenge
+        // creting tail for traversing 
         ListNode t1 = d1;
         ListNode t2 = d2;
         
@@ -31,10 +31,10 @@ class Solution {
             temp = temp.next;
         }
         
-        // Dono lists ko connect karein aur end ko null karein
-        t2.next = null;       // Zaroori: Cycle avoid karne ke liye
-        t1.next = d2.next;    // Choti values wali list ko badi values se jodein
+        // connect list 
+        t2.next = null;       // avoid cycle
+        t1.next = d2.next;    // Connect list 
         
-        return d1.next;       // Original head return karein
+        return d1.next;       // return head
     }
 }
