@@ -10,6 +10,8 @@
  */
 class Solution {
     public ListNode reverseList(ListNode head) {
+
+       // Itetrative method -- to reverse the linked list 
         ListNode prev = null;
         ListNode fr = null;
         ListNode curr = head;
