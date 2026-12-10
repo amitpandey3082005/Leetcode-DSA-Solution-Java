@@ -24,7 +24,6 @@ class Solution {
                 k.next = temp2;
                 temp2 = temp2.next;
             }
-
             k = k.next;
         }
         // when list1 has more node than list2
@@ -35,7 +34,6 @@ class Solution {
         if(temp2 != null){
             k.next = temp2;
         }
-
         return dummy.next;
     }
 }
