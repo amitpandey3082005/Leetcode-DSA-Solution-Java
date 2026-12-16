@@ -24,10 +24,10 @@ class Solution {
                 while(j != null && j.val==i.val){
                      j = j.next;
                 }               
-                i=j;  
+                i=j;   // move i and j together to slide window 
             }
         }
-        t.next = i;
+        t.next = i;//when Last Node  is repeated        
         return dummy.next;
     }
 }
