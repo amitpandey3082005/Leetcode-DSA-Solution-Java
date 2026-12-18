@@ -29,9 +29,8 @@ class Solution {
         }
         return lists[0];
     }
-
     public ListNode mergeTwoLists(ListNode list1, ListNode list2) {
-        // edge case 
+        // Edge Case 
         if(list1 == null && list2 == null) return list1;
         ListNode temp1 = list1;
         ListNode temp2 = list2;
