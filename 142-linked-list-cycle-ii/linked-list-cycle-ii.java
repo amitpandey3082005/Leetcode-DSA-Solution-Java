@@ -14,17 +14,15 @@ public class Solution {
         if (head == null || head.next == null) {
             return null;
         }
-
         ListNode slow = head;
         ListNode fast = head;
-
         // Phase 1: Detect if a cycle exists
         while (fast != null && fast.next != null) {
             slow = slow.next;
             fast = fast.next.next;
 
             if (slow == fast) {
-                // Phase 2: Find the entrance to the cycle
+                // Phase 2: Find the first Node  to the cycle
                 ListNode entry = head;
                 while (entry != slow) {
                     entry = entry.next;
@@ -33,7 +31,6 @@ public class Solution {
                 return entry;
             }
         }
-
         return null; // No cycle found
     }
 }
