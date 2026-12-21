@@ -17,13 +17,13 @@ class Solution {
         
         while (i != null) {
             if (i.val != j.val) {
-                j.next = i; // Naya unique node jodo
-                j = i;      // j ko aage badhao
+                j.next = i; // add unique element 
+                j = i;      // move j to i 
             }
-            i = i.next; // i hamesha aage badhega
+            i = i.next; // i will always increase to traverse 
         }
         
-        j.next = null; // Aakhiri ke duplicates hatane ke liye (e.g., 1 -> 2 -> 2)
+        j.next = null; // remove last duplicate node 
         return head;
     }
 }
