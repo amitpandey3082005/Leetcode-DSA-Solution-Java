@@ -28,12 +28,10 @@ class Solution {
            list.set(j,t1);
            i++;j--;
        }
-       
        // Now connecting the Nodes to form the linked list 
        for(i=0;i<list.size();i++){
            list.get(i).next = (i==list.size()-1) ? null : list.get(i+1);
        }
-       
        // now return oth index element of the list for linkedlist 
        return list.get(0);   
     }
