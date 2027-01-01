@@ -28,19 +28,28 @@ class Solution {
 
     public int pairSum(ListNode head) {
         // traverse linkedlist 
-        ListNode temp = head;
-        int count = 0;
-        while(temp != null){
-            count++;
-            temp = temp.next;
-        }
-        int n = count/2;
-        temp = head; // moving temp to the head of linked list  
-        for(int i=0;i<n-1;i++){
-            temp = temp.next;
-        }
-        ListNode head2 = temp.next;
-        temp.next = null; // breaking the list 
+        // ListNode temp = head;
+        // int count = 0;
+        // while(temp != null){
+        //     count++;
+        //     temp = temp.next;
+        // }
+        // int n = count/2;
+        // temp = head; // moving temp to the head of linked list  
+        // for(int i=0;i<n-1;i++){
+        //     temp = temp.next;
+        // }
+    ListNode slow = head;
+    ListNode fast = head.next.next;
+
+    while (fast != null && fast.next != null) {
+        slow = slow.next;
+         fast = fast.next.next;
+    }
+
+      ListNode head2 = slow.next; 
+      slow.next = null;           
+
          
         ListNode newHead2 = reverse(head2); 
         ListNode temp1 = head;
